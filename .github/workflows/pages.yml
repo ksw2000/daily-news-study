@@ -38,11 +38,13 @@ jobs:
           # Convert every dated digest file (YYYY-MM-DD.md) to HTML
           files=$(ls [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].md 2>/dev/null || true)
           if [ -n "$files" ]; then
-            hmd2html -i $files -d ./_site
+            hmd2html -i $files vocab-notebook.md -d ./_site
           fi
           # Build an index page linking to every digest, newest first
           {
             echo "# 每日日文＋英文新聞學習版"
+            echo ""
+            echo "- [日文單字本](vocab-notebook.html)"
             echo ""
             for f in $(ls [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].md 2>/dev/null | sort -r); do
               d="${f%.md}"
